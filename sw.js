@@ -1,4 +1,4 @@
-const V='ehliyet-02411014b9',v='?v=02411014b9',L=['./','style.css'+v,'kilit.js'+v,'app.js'+v,'paket.bin'+v,'manifest.webmanifest','ikon-180.png','ikon-192.png','ikon-512.png'];
+const V='ehliyet-62939cb8a6',v='?v=62939cb8a6',L=['./','style.css'+v,'kilit.js'+v,'app.js'+v,'paket.bin'+v,'manifest.webmanifest','ikon-180.png','ikon-192.png','ikon-512.png'];
 addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(L.map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x.startsWith('ehliyet-')).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return; // filmler doğrudan yayınevinden gelir

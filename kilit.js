@@ -1,5 +1,5 @@
 'use strict';
-{const V='02411014b9',N=600000,f=document.getElementById('kf'),i=document.getElementById('sf'),m=document.getElementById('km'),AN='ehliyetAnahtar';
+{const V='62939cb8a6',N=600000,f=document.getElementById('kf'),i=document.getElementById('sf'),m=document.getElementById('km'),AN='ehliyetAnahtar';
 let pk;const paket=()=>pk||(pk=fetch('paket.bin?v='+V).then(r=>{if(!r.ok)throw Error('ag');return r.arrayBuffer()}).catch(e=>{pk=null;throw Error('ag')}));
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),un=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
 async function ac(raw){const p=await paket(),k=await crypto.subtle.importKey('raw',raw,'AES-CBC',false,['decrypt']);let d;try{d=await crypto.subtle.decrypt({name:'AES-CBC',iv:new Uint8Array(p,16,16)},k,new Uint8Array(p,32))}catch(e){throw Error('sifre')}
